@@ -54,3 +54,7 @@ __pycache__/
 
 # Cache
 cache/
+upload_videos/
+user-upload/
+thumbnail/
+result-image/
