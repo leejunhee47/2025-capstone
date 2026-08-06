@@ -1,0 +1,27 @@
+======================================================================
+TEMPORAL STATISTICS REPORT
+======================================================================
+
+velocity_jitter......................... 0.007936
+mean_velocity........................... 0.001854
+acceleration_jitter..................... 0.000000
+trajectory_smoothness................... 1.000000
+mean_acceleration....................... 0.000000
+
+======================================================================
+INTERPRETATION
+======================================================================
+
+Jitter (std of velocity):
+  - Lower is better (more stable motion)
+  - Typical range: 0.001 - 0.05
+  - Deepfakes may show higher jitter
+
+Smoothness (1 / (1 + mean_jerk)):
+  - Higher is better (more natural motion)
+  - Range: [0, 1]
+  - Deepfakes may show lower smoothness
+
+Zero-crossing rate:
+  - Measures direction change frequency
+  - Higher may indicate unnatural motion

@@ -1,0 +1,67 @@
+# Task ID: 2
+# Title: MMMS-BA Detection & Localization 모델 훈련
+# Status: pending
+# Dependencies: 1
+# Priority: high
+# Description: MMMS-BA(Multi-Modal Multi-Sequence Bi-Modal Attention) 모델을 Keras/TensorFlow로 구현하고 AI-Hub 딥페이크 데이터셋으로 훈련합니다. Detection(fake/real 분류)과 Localization(조작 구간 탐지)을 동시에 수행하는 unified model입니다.
+# Details:
+Task 1에서 생성한 pickle 데이터(audio.pickle, visual.pickle, lip_region.pickle, label.pickle)를 입력으로 사용하여 MMMS-BA 모델을 구현합니다. 모델 아키텍처는 각 modality에 대해 Bidirectional GRU (300 units), TimeDistributed Dense (100 units, tanh), 3개 modality 쌍(V-L, A-V, L-A)에 대한 Bi-modal Attention을 포함합니다. Classification Head는 Focal Loss로 fake/real 분류를 수행하고, Regression Head는 DIoU Loss로 temporal boundary [start, end]를 예측합니다. Combined Loss L = Σ(Lcls + λreg × 1ci × Lreg) / Nf를 구현하여 Detection과 Localization을 동시에 학습합니다. 참고 코드: tri-lr-model.py, trimodal_attention_models.py를 활용하여 구현합니다.
+
+# Test Strategy:
+모델 아키텍처 정상 동작 확인, Bi-modal Attention 메커니즘 검증, Focal Loss 및 DIoU Loss 계산 정확성 테스트, Combined Loss 함수 검증, GPU 메모리 사용량 모니터링, 훈련 손실 감소 및 detection accuracy, localization IoU 메트릭 개선 확인을 수행합니다.
+
+# Subtasks:
+## 1. Keras/TensorFlow 환경 설정 및 참고 코드 분석 [pending]
+### Dependencies: None
+### Description: TensorFlow 2.x, Keras API 설치 및 GPU 설정을 구성하고 참고 코드를 분석합니다.
+### Details:
+TensorFlow 2.x와 필요한 의존성 라이브러리들을 설치하고 버전 호환성을 확인합니다. CUDA 및 cuDNN 설정을 통해 GPU 가속을 활성화하고, 메모리 증가 설정을 구성합니다. tri-lr-model.py와 trimodal_attention_models.py 코드를 분석하여 MMMS-BA 모델 구조와 bi-modal attention 구현 방식을 이해합니다.
+
+## 2. Task 1 pickle 데이터 로딩 및 전처리 [pending]
+### Dependencies: 2.1
+### Description: Task 1에서 생성된 pickle 파일들을 로드하고 모델 입력 형태로 전처리합니다.
+### Details:
+audio.pickle(MFCC features), visual.pickle(전체 얼굴 CNN features), lip_region.pickle(입술 영역 CNN features), label.pickle(fake_periods 형식 라벨)을 로드합니다. 모델 입력에 맞는 배치 형태로 데이터를 변환하고, 시퀀스 길이 정규화를 수행합니다. tf.data API를 사용하여 효율적인 데이터 파이프라인을 구축하고, train/validation split을 구현합니다.
+
+## 3. Bi-modal Attention 메커니즘 구현 [pending]
+### Dependencies: 2.1
+### Description: 3개 modality 쌍(V-L, A-V, L-A)에 대해 양방향 bi-modal attention을 구현합니다.
+### Details:
+trimodal_attention_models.py를 참고하여 dot product + softmax + multiply 방식의 bi-modal attention을 구현합니다. V-L(Visual-Lip), A-V(Audio-Visual), L-A(Lip-Audio) 간의 양방향 attention을 계산하는 Keras 레이어를 구현합니다. Attention weights 계산을 위한 Dense 레이어와 softmax 정규화를 포함하고, 결과를 융합하는 방식을 정의합니다.
+
+## 4. MMMS-BA 모델 아키텍처 구현 [pending]
+### Dependencies: 2.3
+### Description: Bi-directional GRU, TimeDistributed Dense, Bi-modal Attention을 포함한 전체 모델 구조를 구현합니다.
+### Details:
+tri-lr-model.py를 참고하여 각 modality(Audio, Visual, Lip)에 대해 Bidirectional GRU (300 units)를 구현합니다. TimeDistributed Dense (100 units, tanh activation)를 추가하고, Bi-modal Attention 레이어를 통합하여 modality 간 상호작용을 모델링합니다. 융합된 특징을 처리하는 Dense 레이어들을 구현하고, 전체 모델을 Keras Functional API로 구성합니다.
+
+## 5. Classification Head 구현 (Detection) [pending]
+### Dependencies: 2.4
+### Description: Focal Loss를 사용한 fake/real 분류 헤드를 구현합니다.
+### Details:
+TimeDistributed Dense(2, softmax)를 사용한 binary classification 헤드를 구현합니다. Class imbalance 문제를 해결하기 위한 Focal Loss 함수를 커스텀 구현합니다. Alpha와 gamma 하이퍼파라미터를 조정 가능하도록 설정하고, 훈련 안정성을 위한 클리핑 메커니즘을 추가합니다.
+
+## 6. Regression Head 구현 (Localization) [pending]
+### Dependencies: 2.4
+### Description: DIoU Loss를 사용한 temporal boundary 예측 헤드를 구현합니다.
+### Details:
+TimeDistributed Dense(2, linear)를 사용하여 시간적 경계(start, end) 예측 헤드를 구현합니다. DIoU (Distance-IoU) Loss 함수를 커스텀 구현하여 temporal IoU와 중심점 거리를 모두 고려합니다. 경계 값의 유효 범위 제한을 위한 후처리 로직을 구현합니다.
+
+## 7. Combined Loss 및 Training Loop 구현 [pending]
+### Dependencies: 2.5, 2.6
+### Description: Classification Loss와 Regression Loss를 결합한 손실 함수와 훈련 루프를 구현합니다.
+### Details:
+L = Σ(Lcls + λreg × 1ci × Lreg) / Nf 공식에 따른 Combined Loss를 구현합니다. λreg 가중치 파라미터와 1ci 마스킹을 적용하여 positive sample에만 regression loss를 계산합니다. Adam Optimizer와 학습률 스케줄러를 설정하고, Multi-GPU training을 지원하는 훈련 루프를 구현합니다.
+
+## 8. 모델 훈련 및 평가 [pending]
+### Dependencies: 2.7, 2.2
+### Description: 모델을 훈련하고 Detection 및 Localization 메트릭을 평가합니다.
+### Details:
+훈련/검증 데이터셋을 사용하여 모델 훈련을 수행합니다. Detection accuracy와 Localization IoU 메트릭을 계산하고 추적합니다. 에포크별 성능 추적 및 최적 모델 선택을 위한 early stopping을 적용합니다. Data augmentation 기법을 적용하여 모델 성능을 향상시킵니다.
+
+## 9. 체크포인트 관리 및 TensorBoard 로깅 [pending]
+### Dependencies: 2.8
+### Description: 모델 체크포인트 저장/로딩 및 TensorBoard 로깅을 구현합니다.
+### Details:
+최적 성능 모델을 .h5 또는 SavedModel 형식으로 저장하는 콜백을 구현합니다. TensorBoard를 사용하여 loss curves, accuracy curves, 학습률 등을 시각화하고, 모델 그래프와 히스토그램을 로깅합니다. Training history를 저장하여 성능 분석에 활용할 수 있도록 합니다.
+

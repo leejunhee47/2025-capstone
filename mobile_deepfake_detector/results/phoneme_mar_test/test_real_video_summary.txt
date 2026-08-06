@@ -1,0 +1,90 @@
+======================================================================
+Phoneme-MAR Matching Results
+======================================================================
+
+Video: test_real_video
+Label: real
+Duration: 91.72s
+FPS: 29.97
+
+Statistics:
+  Total Key Phonemes: 17
+  Matches: 1
+  Mismatches: 16
+  Mismatch Rate: 94.1%
+  Match Rate: 5.9%
+
+Phoneme Breakdown:
+  ㅁ: 1/4 matches (25.0%)
+  ㅃ: 0/1 matches (0.0%)
+  ㅜ: 0/2 matches (0.0%)
+  ㅏ: 0/5 matches (0.0%)
+  ㅂ: 0/2 matches (0.0%)
+  ㅗ: 0/2 matches (0.0%)
+  ㅐ: 0/1 matches (0.0%)
+
+Mismatch Intervals (16):
+  [0.45s - 0.48s] ㅁ (IPA: m)
+    Expected MAR: (0.1, 0.3)
+    Actual MAR: 0.011 (±0.006)
+    Violations: 4/4
+  [0.61s - 0.68s] ㅃ (IPA: p͈)
+    Expected MAR: (0.1, 0.3)
+    Actual MAR: 0.073 (±0.075)
+    Violations: 3/5
+  [0.68s - 0.73s] ㅜ (IPA: u)
+    Expected MAR: (0.2, 0.5)
+    Actual MAR: 0.140 (±0.059)
+    Violations: 5/5
+  [2.43s - 2.46s] ㅏ (IPA: ɐ)
+    Expected MAR: (0.6, 0.9)
+    Actual MAR: 0.065 (±0.059)
+    Violations: 4/4
+  [2.60s - 2.81s] ㅁ (IPA: m)
+    Expected MAR: (0.1, 0.3)
+    Actual MAR: 0.004 (±0.003)
+    Violations: 5/5
+  [7.39s - 7.52s] ㅜ (IPA: u)
+    Expected MAR: (0.2, 0.5)
+    Actual MAR: 0.139 (±0.095)
+    Violations: 2/4
+  [15.84s - 16.00s] ㅁ (IPA: m)
+    Expected MAR: (0.1, 0.3)
+    Actual MAR: 0.003 (±0.002)
+    Violations: 5/5
+  [53.68s - 53.73s] ㅏ (IPA: ɐ)
+    Expected MAR: (0.6, 0.9)
+    Actual MAR: 0.039 (±0.032)
+    Violations: 4/4
+  [53.92s - 53.96s] ㅂ (IPA: p̚)
+    Expected MAR: (0.1, 0.3)
+    Actual MAR: 0.155 (±0.121)
+    Violations: 2/4
+  [54.70s - 54.74s] ㅏ (IPA: ɐ)
+    Expected MAR: (0.6, 0.9)
+    Actual MAR: 0.181 (±0.016)
+    Violations: 4/4
+  [66.76s - 66.82s] ㅗ (IPA: o)
+    Expected MAR: (0.2, 0.5)
+    Actual MAR: 0.121 (±0.014)
+    Violations: 5/5
+  [68.44s - 68.55s] ㅂ (IPA: pʲ)
+    Expected MAR: (0.1, 0.3)
+    Actual MAR: 0.073 (±0.010)
+    Violations: 3/3
+  [68.79s - 69.00s] ㅏ (IPA: ɐ)
+    Expected MAR: (0.6, 0.9)
+    Actual MAR: 0.171 (±0.025)
+    Violations: 5/5
+  [75.42s - 75.52s] ㅏ (IPA: ɐ)
+    Expected MAR: (0.6, 0.9)
+    Actual MAR: 0.167 (±0.031)
+    Violations: 5/5
+  [90.95s - 91.03s] ㅐ (IPA: ɛː)
+    Expected MAR: (0.6, 0.9)
+    Actual MAR: 0.042 (±0.050)
+    Violations: 5/5
+  [91.23s - 91.26s] ㅗ (IPA: o)
+    Expected MAR: (0.2, 0.5)
+    Actual MAR: 0.165 (±0.024)
+    Violations: 3/4

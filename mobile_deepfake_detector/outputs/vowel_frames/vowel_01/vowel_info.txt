@@ -1,0 +1,3 @@
+Vowel: ㅓ
+Time: 0.435s - 0.587s
+Duration: 152.0ms

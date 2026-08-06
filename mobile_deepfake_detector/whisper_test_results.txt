@@ -1,0 +1,119 @@
+2025-10-23 14:49:19,169 - INFO - Script location: E:\capstone\mobile_deepfake_detector\tests\test_korean_phoneme_extraction.py
+2025-10-23 14:49:19,169 - INFO - Capstone root: E:\capstone
+2025-10-23 14:49:19,169 - INFO - Looking for index at: E:\capstone\preprocessed_data_real\val_index.json
+2025-10-23 14:49:19,169 - INFO - Loading samples from E:\capstone\preprocessed_data_real\val_index.json
+2025-10-23 14:49:19,170 - INFO - Loaded 3 samples
+2025-10-23 14:49:19,170 - INFO - Initializing Korean phoneme extractor...
+2025-10-23 14:49:19,170 - INFO - Loading Korean Whisper ASR model: seastar105/whisper-medium-ko-zeroth
+2025-10-23 14:49:19,187 - INFO - Using device: cuda
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2025-10-23 14:49:20,589 - WARNING - Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2025-10-23 14:50:00,947 - INFO - Korean phoneme extractor initialized
+2025-10-23 14:50:00,947 - INFO - Extracting audio from video: 145482_145482_5_0110.mp4
+2025-10-23 14:50:03,773 - INFO - Audio extracted: duration=20.10s, sr=16000Hz
+2025-10-23 14:50:03,774 - INFO - Running Korean ASR (Whisper)...
+2025-10-23 14:50:03,873 - ERROR - Failed to process 145482_145482_5_0110.mp4: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Either set the language using the `forced_decoder_ids` in the model config, or update the generation config as per the instructions https://github.com/huggingface/transformers/issues/25084#issuecomment-1664398224
+Traceback (most recent call last):
+  File "tests/test_korean_phoneme_extraction.py", line 212, in main
+    result = extractor.extract_from_video(str(video_path))
+  File "E:\capstone\mobile_deepfake_detector\src\utils\korean_phoneme_extractor.py", line 108, in extract_from_video
+    transcription = self._speech_to_text(audio, sr)
+  File "E:\capstone\mobile_deepfake_detector\src\utils\korean_phoneme_extractor.py", line 159, in _speech_to_text
+    result = self.pipe(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\automatic_speech_recognition.py", line 283, in __call__
+    return super().__call__(inputs, **kwargs)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\base.py", line 1294, in __call__
+    return next(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\pt_utils.py", line 124, in __next__
+    item = next(self.iterator)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\pt_utils.py", line 269, in __next__
+    processed = self.infer(next(self.iterator), **self.params)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\base.py", line 1209, in forward
+    model_outputs = self._forward(model_inputs, **forward_params)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\automatic_speech_recognition.py", line 515, in _forward
+    tokens = self.model.generate(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\models\whisper\generation_whisper.py", line 536, in generate
+    self._set_language_and_task(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\models\whisper\generation_whisper.py", line 1253, in _set_language_and_task
+    raise ValueError(
+ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Either set the language using the `forced_decoder_ids` in the model config, or update the generation config as per the instructions https://github.com/huggingface/transformers/issues/25084#issuecomment-1664398224
+2025-10-23 14:50:03,880 - INFO - Extracting audio from video: 138311_173521_1_0570.mp4
+2025-10-23 14:50:04,047 - INFO - Audio extracted: duration=20.03s, sr=16000Hz
+2025-10-23 14:50:04,048 - INFO - Running Korean ASR (Whisper)...
+2025-10-23 14:50:04,064 - ERROR - Failed to process 138311_173521_1_0570.mp4: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Either set the language using the `forced_decoder_ids` in the model config, or update the generation config as per the instructions https://github.com/huggingface/transformers/issues/25084#issuecomment-1664398224
+Traceback (most recent call last):
+  File "tests/test_korean_phoneme_extraction.py", line 212, in main
+    result = extractor.extract_from_video(str(video_path))
+  File "E:\capstone\mobile_deepfake_detector\src\utils\korean_phoneme_extractor.py", line 108, in extract_from_video
+    transcription = self._speech_to_text(audio, sr)
+  File "E:\capstone\mobile_deepfake_detector\src\utils\korean_phoneme_extractor.py", line 159, in _speech_to_text
+    result = self.pipe(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\automatic_speech_recognition.py", line 283, in __call__
+    return super().__call__(inputs, **kwargs)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\base.py", line 1294, in __call__
+    return next(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\pt_utils.py", line 124, in __next__
+    item = next(self.iterator)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\pt_utils.py", line 269, in __next__
+    processed = self.infer(next(self.iterator), **self.params)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\base.py", line 1209, in forward
+    model_outputs = self._forward(model_inputs, **forward_params)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\automatic_speech_recognition.py", line 515, in _forward
+    tokens = self.model.generate(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\models\whisper\generation_whisper.py", line 536, in generate
+    self._set_language_and_task(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\models\whisper\generation_whisper.py", line 1253, in _set_language_and_task
+    raise ValueError(
+ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Either set the language using the `forced_decoder_ids` in the model config, or update the generation config as per the instructions https://github.com/huggingface/transformers/issues/25084#issuecomment-1664398224
+2025-10-23 14:50:04,066 - INFO - Extracting audio from video: 156723_168153_1_0480.mp4
+2025-10-23 14:50:04,183 - INFO - Audio extracted: duration=20.03s, sr=16000Hz
+2025-10-23 14:50:04,183 - INFO - Running Korean ASR (Whisper)...
+2025-10-23 14:50:04,204 - ERROR - Failed to process 156723_168153_1_0480.mp4: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Either set the language using the `forced_decoder_ids` in the model config, or update the generation config as per the instructions https://github.com/huggingface/transformers/issues/25084#issuecomment-1664398224
+Traceback (most recent call last):
+  File "tests/test_korean_phoneme_extraction.py", line 212, in main
+    result = extractor.extract_from_video(str(video_path))
+  File "E:\capstone\mobile_deepfake_detector\src\utils\korean_phoneme_extractor.py", line 108, in extract_from_video
+    transcription = self._speech_to_text(audio, sr)
+  File "E:\capstone\mobile_deepfake_detector\src\utils\korean_phoneme_extractor.py", line 159, in _speech_to_text
+    result = self.pipe(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\automatic_speech_recognition.py", line 283, in __call__
+    return super().__call__(inputs, **kwargs)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\base.py", line 1294, in __call__
+    return next(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\pt_utils.py", line 124, in __next__
+    item = next(self.iterator)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\pt_utils.py", line 269, in __next__
+    processed = self.infer(next(self.iterator), **self.params)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\base.py", line 1209, in forward
+    model_outputs = self._forward(model_inputs, **forward_params)
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\pipelines\automatic_speech_recognition.py", line 515, in _forward
+    tokens = self.model.generate(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\models\whisper\generation_whisper.py", line 536, in generate
+    self._set_language_and_task(
+  File "C:\Users\fwdw9\anaconda3\envs\deepfake_fixed\lib\site-packages\transformers\models\whisper\generation_whisper.py", line 1253, in _set_language_and_task
+    raise ValueError(
+ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Either set the language using the `forced_decoder_ids` in the model config, or update the generation config as per the instructions https://github.com/huggingface/transformers/issues/25084#issuecomment-1664398224
+
+============================================================
+Korean Phoneme Extraction Test
+============================================================
+
+[1/3] Processing...
+
+Error processing 145482_145482_5_0110.mp4: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Either set the language using the `forced_decoder_ids` in the model config, or update the generation config as per the instructions https://github.com/huggingface/transformers/issues/25084#issuecomment-1664398224
+
+[2/3] Processing...
+
+Error processing 138311_173521_1_0570.mp4: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Either set the language using the `forced_decoder_ids` in the model config, or update the generation config as per the instructions https://github.com/huggingface/transformers/issues/25084#issuecomment-1664398224
+
+[3/3] Processing...
+
+Error processing 156723_168153_1_0480.mp4: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Either set the language using the `forced_decoder_ids` in the model config, or update the generation config as per the instructions https://github.com/huggingface/transformers/issues/25084#issuecomment-1664398224
+
+============================================================
+Test completed!
+Results saved in: mobile_deepfake_detector\results
+============================================================
+
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2025-10-23 14:50:12,064 - WARNING - Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`

@@ -1,0 +1,26 @@
+============================================================
+PIA Phoneme-MAR Alignment Test Summary
+Method: 5-frame uniform sampling + majority voting
+============================================================
+
+Video: 0e105f8ec5146f9737d0_132.mp4 (Real)
+  Transcription: 멋부린 태가 없는 수수한 차림 학문이나 재주 따위를 힘써 배우고 익히다 신선히 마신다는 좋은 술의 이름 손을 대거나 변하지 아니한 본디의 순수한 것 안정한 상태를 유지하다 손이나 몸에 상당한 자극을 느낄 정도로 온도가 높다 특별한 사정이나 사고가 있다 흥에 겨워 멋으로 하는 짓 작업 따위가 잘 처리되어 행해지다 기쁘고 화목하다 좋게 평함 또는 그런 평판이나 평가 중요한 것을 비유적으로 이르는 말 선생님께서는 진정 정당하게 이겼소이까? 눈 위에 혹 같은 전쟁이 벌어졌다.
+  Key phonemes: 107
+  Mismatches: 70
+  Mismatch rate: 65.4%
+  Output: results\phoneme_mar_mismatch\0e105f8ec5146f9737d0_132
+
+Video: 103564_038.mp4 (Real)
+  Transcription: 예의를 지키어 정중하게 대우함. 그는 춤을 추고 싶어서 발광이 났다. 나이가 젊은 후계자 부자가 꼭 행복한 것은 아니라는 것은 기지의 사실이다 신발 제조 공정에서 획기적으로 개선된 공법이 개발되었다 좋은 정치를 베풀려는 사상 우더른에게 공손히 대답하다 말이나 글을 다듬고 꾸며서 보다 아름답고 정연하게 하다 베풀어 주신 은혜에 어떻게 감사를 표시해야 할지요 우리 아이 노래도 잘 부르네 감사합니다.
+  Key phonemes: 96
+  Mismatches: 74
+  Mismatch rate: 77.1%
+  Output: results\phoneme_mar_mismatch\103564_038
+
+Video: 145482_145482_5_0110.mp4 (Fake)
+  Transcription: 어머니는 생실 노력이 다 되어야 돌아오셨다. 오직 성대 사이의 틈 소리를 내는 것과 관계가 없다.
+  Key phonemes: 14
+  Mismatches: 10
+  Mismatch rate: 71.4%
+  Output: results\phoneme_mar_mismatch\145482_145482_5_0110
+

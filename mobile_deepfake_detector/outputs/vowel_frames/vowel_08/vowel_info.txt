@@ -1,0 +1,3 @@
+Vowel: ㅜ
+Time: 2.017s - 2.097s
+Duration: 80.0ms

@@ -1,0 +1,189 @@
+<Context>
+Overview (개요)
+이 제품은 멀티모달 딥페이크 위협에 대응하기 위한 시스템의 **MVP(최소 실행 가능 제품)**입니다. 초기 단계에서는 MMMS-BA 모델을 사용하여 딥페이크 탐지의 가장 기본이자 핵심인 오디오-비디오 간의 물리적 정합성을 탐지하고 조작 구간을 찾아내는 기능에 집중합니다.
+
+핵심 기능: MMMS-BA를 이용한 물리적 싱크 오류 탐지 및 시간적 위치 탐색(Localization).
+
+가치 제안: MMMS-BA가 가진 SOTA 수준의 탐지 성능을 활용하여, 비디오 콘텐츠의 신뢰성 검증에 필수적인 조작 영역 시각화 기능을 빠르게 제공합니다.
+
+Core Features (핵심 기능) - MVP Scope
+MVP 단계에서는 MMMS-BA의 탐지(Detection) 및 위치 탐색(Localization) 기능에만 집중합니다.
+
+No.	기능 명	MVP Scope (MMMS-BA)
+1	멀티모달 물리적 정합성 탐지	필수 구현. MMMS-BA를 로드하여 영상, 오디오, 립 시퀀스의 물리적 비동기화를 분석하고 딥페이크 점수(0.0∼1.0)를 산출합니다.
+2	프리프로세싱 파이프라인	필수 구현. 오디오 추출, 프레임 분할, 얼굴 및 입술 영역(Lip Sequence) 추출을 자동화하여 MMMS-BA 입력 포맷에 맞춥니다.
+3	조작 영역 위치 탐색 및 시각화	필수 구현. MMMS-BA의 Regression Head 출력을 사용하여 딥페이크가 발생한 **시간 구간(Localization)**을 특정하고, 이를 UI의 타임라인에 시각적으로 표시합니다.
+4	오디오/텍스트 탐지 모듈	MVP 제외 (Phase 2 이월). FreqNet 및 KoBERT 관련 기능은 모두 제외됩니다.
+
+Sheets로 내보내기
+User Experience (사용자 경험) - MVP Scope
+핵심 사용자 흐름: 영상 업로드 → MMMS-BA 전처리 → MMMS-BA 분석 및 위치 탐색 → MMMS-BA 점수 및 조작 타임라인 시각화.
+
+UI/UX 고려 사항: 업로드 인터페이스와 분석 결과 페이지는 MMMS-BA의 탐지 점수와 시간 구간 정보를 명확하게 보여주는 데 초점을 맞춥니다.
+
+</Context>
+<PRD>
+Technical Architecture (기술 아키텍처)
+시스템 구성 요소: 클라이언트 → 프리프로세싱 모듈 → MMMS-BA 모델 서버 → DB/API. (STT API 및 FreqNet/KoBERT 모델 서버는 Phase 2에 통합 예정).
+
+데이터 모델 (Data Models - Analysis_Result):
+
+video_id, status
+
+mmms_ba_score (MMMS-BA 탐지 점수)
+
+final_verdict (MMMS-BA 결과만 반영)
+
+localization_data (조작 시간 구간 배열)
+
+인프라 요구 사항: MMMS-BA 모델 추론을 위한 GPU 인스턴스 (고성능 GPU 필요).
+
+Development Roadmap (개발 로드맵)
+MVP 단계의 핵심 목표는 MMMS-BA를 한국어 특화 데이터셋으로 파인튜닝하여 견고한 물리적 정합성 탐지 시스템을 완성하는 것입니다.
+
+Phase	주요 목표	필수 구축 사항 (Scope Detail)
+MVP (Phase 1)	MMMS-BA 기반의 한국어 특화 물리적 정합성 탐지 시스템 완성	1. 인증 및 업로드 시스템: 사용자 인증 및 비디오 파일 업로드/저장 기능. 2. 프리프로세싱 파이프라인: 오디오, 프레임, 립 시퀀스 추출 모듈 구축. 3. MMMS-BA 파인튜닝: AI-Hub 딥페이크 변조 영상 데이터 등 한국어 특화 데이터셋으로 MMMS-BA를 파인튜닝하여 한국인 얼굴/발화 패턴에 최적화된 모델 구축. 4. MMMS-BA 모델 통합: 파인튜닝된 MMMS-BA 로딩, 추론 및 Localization 기능 구현. 5. 기본 UI/UX: MMMS-BA 점수 및 조작 타임라인 시각화 기능.
+Phase 2	오디오 및 텍스트 모듈 통합	FreqNet 통합, STT API 연동 및 KoBERT 통합, 앙상블 융합 로직 V1 구축.
+Phase 3	고급 분석 및 서비스 안정화	앙상블 로직 고도화, UI/UX 개선 및 인프라 최적화.
+
+Sheets로 내보내기
+Logical Dependency Chain (논리적 의존성 체인)
+MMMS-BA의 학습 및 최적화 단계를 명확히 구분합니다.
+
+Level 0 (Foundation): 사용자 인증 및 DB 설정 → 비디오 업로드 및 저장소 연동.
+
+Level 1 (Data Generation): MMMS-BA 학습 데이터셋 사양 기반의 프리프로세싱 모듈 구축 (오디오/프레임 추출, 립 시퀀스 추출).
+
+Level 2 (Core Model): MMMS-BA 모델 파인튜닝 (AI-Hub 데이터셋 포함) → 파인튜닝된 MMMS-BA 모델 통합 및 추론/Localization 기능 구현.
+
+Level 3 (MVP Output): DB/API 업데이트 → 기본 UI 구현 (점수 출력 및 타임라인 시각화).
+
+Risks and Mitigations (위험 및 완화 전략)
+립 시퀀스 추출 실패: (완화 전략) 잘 알려진 오픈소스 라이브러리(예: Mediapipe, DLib)를 활용하여 입술 영역 추출 모듈을 구축하고, 다양한 영상 환경에서 테스트하여 견고성을 확보.
+
+위치 탐색 정확도 저하: (완화 전략) MMMS-BA 파인튜닝 시 Localization Loss (L 
+reg
+​
+ ) 에 높은 가중치를 부여하고, LAV-DF와 같이 위치 탐색 레이블이 명확한 데이터셋을 집중적으로 활용하여 훈련.
+
+Appendix (첨부) - 학습 데이터셋 정보 추가
+1. MMMS-BA 학습 데이터셋 (MVP Scope)
+MMMS-BA는 오디오-비주얼 모달리티 간의 물리적 정합성 및 위치 탐색을 위해 다음과 같은 공개된 멀티모달 딥페이크 데이터셋을 조합하여 파인튜닝해야 합니다.
+
+데이터셋	주요 목적	특징 및 활용 근거 (한국어 특화 반영)
+AI-Hub 딥페이크 변조 영상	한국인 특화 파인튜닝 및 강건성	한국인 얼굴 중심 데이터셋. MMMS-BA 파인튜닝의 베이스라인으로 활용하여 모델이 한국 사용자 환경에 특화되고 다양한 조건에서 강인함을 갖도록 학습시키는 데 필수적입니다.
+LAV-DF (Localized Audio-Visual DeepFake)	위치 탐색(Localization) 정확도 강화	조작된 세그먼트의 시간적 경계 레이블이 명확. Localization Loss를 적용하여 MMMS-BA의 핵심 기능인 위치 탐색 정확도를 높이는 데 집중적으로 활용합니다.
+AV-Deepfake1M	일반화 성능 및 대규모 학습	방대한 양의 콘텐츠 기반 조작(Content-Driven Manipulation)이 포함된 대규모 데이터셋. 모델의 일반적인 딥페이크 탐지 성능과 강건성을 확보하는 데 활용합니다.
+FakeAVCeleb / TVIL	탐지 및 교차 검증	다양한 유형의 조작이 포함되어 있어, 모델의 기본 탐지 능력 학습 및 교차 데이터셋 성능을 검증하고 강화하는 데 사용합니다.
+
+Sheets로 내보내기
+2. Phase 2 이후 모듈 학습 데이터셋 (참고)
+모듈	학습 데이터셋 유형
+FreqNet	ASVspoof Challenge 등 오디오 스푸핑(Spoofing) 및 TTS/VC 기반의 합성 음성 데이터셋.
+KoBERT	직접 제작한 논리적/문맥적 모순이 포함된 텍스트 쌍 데이터셋 (고성능 STT 결과 기반).
+
+Sheets로 내보내기
+2. Phase 2 이후 모듈 학습 데이터셋 (참고)
+모듈	학습 데이터셋 유형
+FreqNet	ASVspoof Challenge 등 오디오 스푸핑(Spoofing) 및 TTS/VC 기반의 합성 음성 데이터셋.
+KoBERT	직접 제작한 논리적/문맥적 모순이 포함된 텍스트 쌍 데이터셋 (고성능 STT 결과 기반).
+
+Sheets로 내보내기
+
+Phase 1.5 (Model Optimization) - 모델 경량화 및 최적화
+한국어 특화 MMMS-BA 모델 경량화 및 배포 최적화 단계입니다. Task 2 (모델 훈련) 완료 후 진행하며, 모바일/엣지 디바이스 배포를 위한 최적화에 집중합니다.
+
+주요 목표:
+- 모델 파라미터 수 50% 이상 감소
+- 추론 속도 2배 이상 향상
+- 탐지 정확도 90% 이상 유지 (원본 모델 대비)
+- 모바일 및 엣지 디바이스 배포 지원
+
+핵심 작업 (Task 7: 한국어 특화 MMMS-BA 경량화):
+
+7.1 경량화 전략 수립 및 베이스라인 벤치마킹
+- 현재 MMMS-BA 모델의 파라미터 수, 메모리 사용량, 추론 시간 측정
+- 경량화 목표 설정 (파라미터 50% 감소, 추론 속도 2배 향상, 정확도 90% 유지)
+- AI-Hub 테스트 데이터셋으로 베이스라인 성능 평가 (Detection Accuracy, Localization IoU)
+- 경량화 기법 선정 (Pruning, Quantization, Knowledge Distillation, Architecture Redesign)
+- 벤치마크 환경 구축 (CPU, GPU, 모바일 시뮬레이터)
+
+7.2 Structured Pruning 및 Post-Training Quantization
+- Bidirectional GRU units 축소 실험 (300 units → 200 units → 150 units)
+- TimeDistributed Dense layers 축소 (100 units → 64 units → 32 units)
+- Magnitude-based weight pruning (전체 가중치의 30-50% 제거)
+- Post-Training Quantization: FP32 → FP16 → INT8 변환
+- AI-Hub 데이터로 Pruned/Quantized 모델 검증
+- 정확도 손실 vs 성능 향상 trade-off 분석
+
+7.3 Knowledge Distillation 구현 및 Student 모델 훈련
+- Teacher 모델: 원본 MMMS-BA (Task 2에서 훈련된 Full-scale 모델)
+- Student 모델: 경량 MMMS-BA (파라미터 50% 축소, GRU 150 units, Dense 64 units)
+- Distillation Loss 설계: α × KL_divergence(Teacher, Student) + (1-α) × Cross_entropy(Label, Student)
+- Temperature scaling 최적화 (T=3, 5, 7 실험)
+- AI-Hub 데이터셋으로 Distillation 훈련 (Epoch 50-100)
+- Classification 및 Localization 성능 검증
+
+7.4 경량 백본 아키텍처 재설계 (MobileNet/EfficientNet 기반)
+- Visual Feature Extractor 교체: ResNet → MobileNetV3-Small 또는 EfficientNet-Lite0
+- Audio Feature Extractor 경량화: 1D CNN layers 축소, Depthwise Separable Conv 적용
+- Lip Region Feature Extractor 최적화: MobileNetV2 백본 사용
+- GRU 대체 실험: Lite RNN 또는 Temporal Convolutional Network (TCN)
+- Bi-modal Attention 경량화: Linear Attention 또는 Sparse Attention 메커니즘
+- 새로운 경량 아키텍처 Keras로 구현 및 AI-Hub 데이터로 처음부터 훈련
+
+7.5 Quantization-Aware Training (QAT) 및 TensorFlow Lite 변환
+- Quantization-Aware Training: INT8 양자화를 고려한 모델 재훈련
+- TFLite Converter를 사용한 .tflite 모델 생성 (Dynamic Range Quantization, Full INT8 Quantization)
+- TFLite Interpreter로 모바일 추론 테스트 (Android Emulator 또는 실제 디바이스)
+- GPU Delegate 및 NNAPI Delegate 최적화
+- 모바일 환경에서 추론 속도 및 정확도 벤치마킹
+
+7.6 ONNX 변환 및 추론 엔진 최적화 (ONNX Runtime, TensorRT)
+- TensorFlow SavedModel → ONNX 변환 (tf2onnx 도구 사용)
+- ONNX Runtime 최적화: Graph optimization, Kernel fusion
+- TensorRT 변환 (GPU 서버 배포용): FP16, INT8 precision 모드
+- CPU 추론 최적화: OpenVINO Toolkit 적용 (Intel CPU 환경)
+- 다양한 추론 엔진에서 속도 벤치마킹 (ONNX Runtime, TensorRT, OpenVINO)
+
+7.7 한국어 특화 경량 모델 파인튜닝 (AI-Hub 데이터 집중)
+- AI-Hub 딥페이크 변조 영상 데이터로 경량 모델 파인튜닝
+- 한국인 얼굴 및 발화 패턴에 최적화된 feature extraction 검증
+- Data Augmentation 전략 강화 (Mixup, Cutout, Random Erasing)
+- Hard Negative Mining: 어려운 샘플에 집중 훈련
+- Focal Loss 및 DIoU Loss 가중치 튜닝
+- 검증 데이터셋으로 성능 추적 (Detection Accuracy, Localization IoU, F1 Score)
+
+7.8 경량 모델 최종 평가 및 성능 벤치마킹
+- AI-Hub 테스트 데이터셋으로 최종 평가: Detection Accuracy, Localization IoU, Precision, Recall, F1 Score
+- 추론 속도 벤치마킹: CPU, GPU, 모바일 (Android/iOS), 엣지 디바이스 (Raspberry Pi, Jetson Nano)
+- 리소스 사용량 측정: 메모리, 배터리 소모, 디스크 용량
+- 원본 모델 vs 경량 모델 비교 분석표 작성 (파라미터 수, 메모리, 속도, 정확도)
+- 최종 배포 모델 선정 (정확도-속도 trade-off 기준)
+- 성능 보고서 및 문서화
+
+7.9 모바일 및 엣지 디바이스 배포 준비
+- Android 앱 통합: TFLite 모델 + NNAPI Acceleration
+- iOS 앱 통합: Core ML 변환 및 통합 (coremltools 사용)
+- 엣지 디바이스 최적화: Raspberry Pi 4, NVIDIA Jetson Nano 테스트
+- 모바일 SDK 개발: 간단한 API 제공 (Java/Kotlin for Android, Swift for iOS)
+- 배포 가이드 작성: 모델 통합 방법, 추론 예제 코드, 트러블슈팅
+- 라이센스 및 보안 고려사항 문서화
+
+기술적 고려사항:
+- 경량화 후에도 Dual Head (Classification + Localization) 구조 유지
+- Bi-modal Attention 메커니즘의 핵심 기능 보존
+- 한국인 얼굴/발화 특징 탐지 성능 최우선 유지
+- 실시간 추론 가능 수준의 속도 확보 (모바일: <1초, 서버: <0.3초)
+
+위험 및 완화 전략:
+- 정확도 하락 위험: Knowledge Distillation 및 QAT 적용, 충분한 파인튜닝
+- 모바일 호환성 문제: TFLite와 Core ML 공식 변환 가이드 준수, 실제 디바이스 테스트
+- 리소스 제약: 모델 크기별로 여러 버전 제공 (Lite, Standard, Pro)
+
+
+
+
+
+
+

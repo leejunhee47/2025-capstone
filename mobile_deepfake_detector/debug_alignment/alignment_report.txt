@@ -1,0 +1,86 @@
+================================================================================
+Phoneme-Frame Alignment Debug Report
+================================================================================
+Generated: 2025-11-06 13:18:21
+Video: 106792_036.mp4
+Duration: 99.87s
+FPS: 30
+Target Phoneme: 'ㅏ'
+
+================================================================================
+Phoneme Extraction Summary
+================================================================================
+Total 'ㅏ' phonemes found: 51
+Phoneme extraction accuracy: 81.3%
+Phoneme confidence: 98.1%
+Speech coverage: 42.1%
+VAD segments: 20
+
+================================================================================
+BlendShape Extraction Summary
+================================================================================
+Total frames extracted: 51
+Frames within phoneme intervals: 51
+Total blendshapes computed: 51
+
+================================================================================
+JawOpen Statistics for 'ㅏ' Phoneme
+================================================================================
+Count:     51
+Mean:      0.0731
+Std:       0.0612
+Min:       0.0085
+Max:       0.2101
+
+Percentiles:
+  10th:    0.0163
+  25th:    0.0241
+  50th:    0.0531 (median)
+  75th:    0.1087
+  90th:    0.1994
+
+Expected Range: [0.35, 0.85]
+Within Expected: 0 / 51 (0.0%) ✗
+
+================================================================================
+Alignment Quality Assessment
+================================================================================
+Status: POOR ✗
+
+⚠ jawOpen values below expected range
+  Possible causes:
+  1. Temporal offset in phoneme alignment
+  2. Co-articulation effects
+  3. Speaker variation
+
+Low Samples (below 0.35):
+  - Sample 0: jawOpen=0.2043 at 11.092s
+  - Sample 1: jawOpen=0.2101 at 11.334s
+  - Sample 2: jawOpen=0.0195 at 11.737s
+  - Sample 3: jawOpen=0.0413 at 11.999s
+  - Sample 4: jawOpen=0.0237 at 14.533s
+  - Sample 5: jawOpen=0.0201 at 14.744s
+  - Sample 6: jawOpen=0.0163 at 14.885s
+  - Sample 7: jawOpen=0.1426 at 15.872s
+  - Sample 8: jawOpen=0.0271 at 21.028s
+  - Sample 9: jawOpen=0.0947 at 24.023s
+  ... (+41 more)
+
+================================================================================
+Temporal Offset Analysis
+================================================================================
+Tested offsets from -100ms to 100ms
+Best offset: 30ms (score: 0.1021)
+Baseline (0ms): 0.1014
+Improvement: 0.7%
+
+✓ No significant temporal offset detected
+================================================================================
+Recommendations
+================================================================================
+✗ Alignment needs improvement
+  1. Apply temporal offset if detected
+  2. Check for systematic errors in specific video segments
+  3. Verify phoneme extraction accuracy
+
+================================================================================

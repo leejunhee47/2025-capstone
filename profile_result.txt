@@ -1,0 +1,27 @@
+C:\ce\pia_test\Lib\site-packages\ctranslate2\__init__.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+INFO:src.data.preprocessing:
+Processing: 145482_145482_5_0110.mp4
+INFO:src.data.preprocessing:Video: 145482_145482_5_0110.mp4
+INFO:src.data.preprocessing:  Resolution: 1920x1080, Duration: 19.9s, FPS: 30.0, Frames: 598
+INFO:src.data.preprocessing:  Extracted 50 frames
+C:\ce\pia_test\Lib\inspect.py:1007: UserWarning: Module 'speechbrain.pretrained' was deprecated, redirecting to 'speechbrain.inference'. Please update your script. This is a change from SpeechBrain 1.0. See: https://github.com/speechbrain/speechbrain/releases/tag/v1.0.0
+  if ismodule(module) and hasattr(module, '__file__'):
+INFO:src.data.preprocessing:Audio: duration=20.1s, sr=16000Hz
+INFO:src.data.preprocessing:\u2713 Processing complete
+INFO:src.data.preprocessing:  Frames: (50, 224, 224, 3)
+INFO:src.data.preprocessing:  Audio: (629, 40)
+INFO:src.data.preprocessing:  Lip: (50, 112, 112, 3)
+샘플 비디오 사용: E:\capstone\real_deepfake_dataset\003.딥페이크\1.Training\원천데이터\train_탐지방해\변조영상\01_변조영상\01_변조영상\145482_145482_5_0110.mp4
+
+================================================================================
+프로파일링: 145482_145482_5_0110.mp4
+================================================================================
+
+[1/4] ShortsPreprocessor (frames, audio, lip)...
+Traceback (most recent call last):
+  File "E:\capstone\profile_preprocessing.py", line 179, in <module>
+    profile_single_video(str(video_path))
+  File "E:\capstone\profile_preprocessing.py", line 53, in profile_single_video
+    print(f"  \u2713 {timings['basic_preprocessing']:.2f}초")
+UnicodeEncodeError: 'cp949' codec can't encode character '\u2713' in position 2: illegal multibyte sequence

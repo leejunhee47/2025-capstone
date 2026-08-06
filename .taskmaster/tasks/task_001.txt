@@ -1,0 +1,67 @@
+# Task ID: 1
+# Title: Multi-Modal Feature Extraction 파이프라인 구축
+# Status: pending
+# Dependencies: None
+# Priority: high
+# Description: MMMS-BA 모델 입력을 위한 멀티모달 feature 추출 파이프라인 구현. AI-Hub 딥페이크 데이터셋에서 오디오, 전체 얼굴, 입술 영역을 추출하여 pickle 형식으로 저장합니다.
+# Details:
+AI-Hub 딥페이크 데이터셋(dataset_sample/)에서 원본 영상(.mp4)과 라벨링 JSON 파일을 입력으로 받아 MMMS-BA 모델 입력 형식으로 변환합니다. 비디오를 N개 시퀀스로 분할(각 시퀀스 T프레임)하고, MTCNN으로 각 프레임에서 얼굴 검출 및 정렬을 수행합니다. 전체 얼굴 이미지(256x256 resize)와 입술 영역 이미지(MTCNN landmark 기반, 96x96 resize)를 추출하고, 오디오를 시퀀스에 맞게 분할하여 MFCC를 추출합니다. CNN으로 visual feature를 추출하고, AI-Hub JSON 라벨을 fake_periods 형식([start_frame, end_frame, class])으로 변환하여 최종적으로 audio.pickle, visual.pickle, lip_region.pickle, label.pickle 형태로 저장합니다. 기술 스택: MTCNN(facenet-pytorch), OpenCV, librosa, PyTorch, pickle을 사용합니다.
+
+# Test Strategy:
+각 feature extraction 단계별 출력 검증, pickle 파일 형태 및 shape 확인, AI-Hub 데이터셋 annotation 파싱 테스트, fake_periods 형식 변환 검증, 전체 파이프라인 통합 테스트를 수행합니다.
+
+# Subtasks:
+## 1. OpenCV 기반 비디오 처리 및 프레임 추출 [pending]
+### Dependencies: None
+### Description: OpenCV를 사용하여 비디오를 N개 시퀀스로 분할하고 각 시퀀스에서 T개 프레임을 추출합니다.
+### Details:
+OpenCV 라이브러리를 사용하여 MP4 비디오 파일을 읽고, 지정된 시퀀스 길이(T프레임)로 분할합니다. 각 시퀀스별로 프레임을 추출하고 메모리 효율적인 처리를 위한 배치 처리를 구현합니다. 다양한 비디오 해상도 및 프레임레이트 지원과 에러 핸들링을 포함합니다.
+
+## 2. MTCNN 기반 얼굴 검출 및 정렬 [pending]
+### Dependencies: 1.1
+### Description: facenet-pytorch의 MTCNN을 사용하여 각 프레임에서 얼굴을 검출하고 정렬합니다.
+### Details:
+facenet-pytorch 라이브러리의 MTCNN 모델을 사용하여 프레임에서 얼굴을 검출하고 5개 landmark를 추출합니다. 검출된 얼굴을 정렬하고 256x256 크기로 리사이즈합니다. 얼굴이 검출되지 않는 프레임에 대한 예외 처리와 품질 필터링을 구현합니다. kernel_utils.py의 FaceExtractor 참고하여 구현합니다.
+
+## 3. 입술 영역 추출 및 전처리 [pending]
+### Dependencies: 1.2
+### Description: MTCNN landmark를 기반으로 입술 영역을 추출하고 96x96 크기로 리사이즈합니다.
+### Details:
+MTCNN에서 추출한 5개 landmark 중 입 관련 landmark를 사용하여 입술 영역을 크롭합니다. 입술 영역을 96x96 크기로 리사이즈하고 정규화를 적용합니다. 입술 영역이 부정확하게 검출된 경우에 대한 품질 검증 및 필터링을 구현합니다.
+
+## 4. 오디오 시퀀스 분할 및 MFCC 추출 [pending]
+### Dependencies: 1.1
+### Description: librosa를 사용하여 오디오를 비디오 시퀀스에 맞게 분할하고 MFCC feature를 추출합니다.
+### Details:
+librosa 라이브러리를 사용하여 비디오에서 오디오를 추출하고, 비디오 시퀀스 분할에 맞춰 오디오도 동일하게 분할합니다. 각 오디오 세그먼트에서 MFCC 또는 mel-spectrogram feature를 추출하고, 시퀀스 길이를 통일하기 위한 패딩/트리밍 처리를 구현합니다.
+
+## 5. CNN 기반 Visual Feature 추출 [pending]
+### Dependencies: 1.2
+### Description: 사전 학습된 CNN 모델을 사용하여 전체 얼굴 이미지에서 visual feature를 추출합니다.
+### Details:
+PyTorch 기반 사전 학습된 CNN 모델(ResNet 등)을 로드하고, 정렬된 얼굴 이미지에서 feature vector를 추출합니다. 배치 처리를 통한 효율적인 feature 추출을 구현하고, GPU 가속을 활용합니다. 최종 출력 shape을 (N_videos, max_seq_len, visual_dim)으로 맞춥니다.
+
+## 6. 입술 영역 CNN Feature 추출 [pending]
+### Dependencies: 1.3
+### Description: 사전 학습된 CNN 모델을 사용하여 입술 영역 이미지에서 feature를 추출합니다.
+### Details:
+사전 학습된 CNN 모델을 사용하여 크롭된 입술 영역 이미지에서 feature vector를 추출합니다. 입술 영역 특화 전처리(정규화, 데이터 증강)를 적용하고, 배치 처리를 통한 효율적인 처리를 구현합니다. 최종 출력 shape을 (N_videos, max_seq_len, lip_dim)으로 맞춥니다.
+
+## 7. AI-Hub JSON 라벨을 fake_periods 형식으로 변환 [pending]
+### Dependencies: None
+### Description: AI-Hub 데이터셋의 JSON 라벨 파일을 파싱하여 fake_periods 형식([start_frame, end_frame, class])으로 변환합니다.
+### Details:
+AI-Hub 딥페이크 데이터셋의 JSON annotation 파일을 파싱하여 각 비디오의 fake/real 라벨과 temporal boundary 정보를 추출합니다. 이를 MMMS-BA 모델에서 요구하는 fake_periods 형식([start_frame, end_frame, class])으로 변환합니다. 프레임 단위 라벨링과 시간 구간별 라벨 매핑을 구현합니다.
+
+## 8. Pickle 형태 Dataset 생성 및 저장 [pending]
+### Dependencies: 1.4, 1.5, 1.6, 1.7
+### Description: 추출된 audio, visual, lip_region feature와 fake_periods 라벨을 pickle 파일로 저장합니다.
+### Details:
+추출된 모든 feature들과 변환된 라벨을 pickle 형태로 직렬화하여 저장합니다. audio.pickle, visual.pickle, lip_region.pickle, label.pickle 파일을 생성하고, tri-lr-model.py의 데이터 로딩 방식과 호환되도록 데이터 구조를 맞춥니다. 메모리 효율성을 고려한 저장 방식과 데이터 무결성 검증을 구현합니다.
+
+## 9. 전체 파이프라인 통합 및 성능 최적화 [pending]
+### Dependencies: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8
+### Description: 모든 단계를 통합한 end-to-end 파이프라인을 구축하고 성능을 최적화합니다.
+### Details:
+모든 feature extraction 단계를 통합한 end-to-end 파이프라인을 구축합니다. 병렬 처리, GPU 가속, 메모리 최적화를 통해 처리 성능을 향상시킵니다. 에러 핸들링, 로깅 시스템, 진행률 표시를 구현하여 파이프라인의 안정성과 사용성을 확보합니다. AI-Hub 샘플 데이터로 전체 파이프라인을 테스트합니다.
+

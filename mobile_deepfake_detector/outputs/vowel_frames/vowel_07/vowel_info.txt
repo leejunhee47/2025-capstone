@@ -1,0 +1,3 @@
+Vowel: ㅡ
+Time: 1.404s - 1.537s
+Duration: 133.0ms

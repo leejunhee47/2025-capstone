@@ -1,0 +1,67 @@
+# Task ID: 7
+# Title: 한국어 특화 MMMS-BA 경량화 및 배포 최적화
+# Status: pending
+# Dependencies: 2
+# Priority: high
+# Description: Task 2에서 훈련된 MMMS-BA 모델을 모바일/엣지 디바이스 배포를 위해 경량화합니다. Pruning, Quantization, Knowledge Distillation, 경량 아키텍처 재설계를 통해 파라미터 50% 감소, 추론 속도 2배 향상을 달성하면서 정확도 90% 이상을 유지합니다.
+# Details:
+원본 MMMS-BA 모델의 경량화를 위해 다중 기법을 적용합니다. Structured Pruning으로 GRU units를 300에서 150으로 축소하고, Post-Training Quantization으로 FP32에서 INT8로 변환합니다. Knowledge Distillation을 통해 Teacher 모델(원본)의 지식을 Student 모델(경량)에 전달하고, MobileNetV3/EfficientNet-Lite 기반 백본으로 아키텍처를 재설계합니다. TensorFlow Lite 및 ONNX 형식으로 변환하여 모바일(Android/iOS) 및 엣지 디바이스(Raspberry Pi, Jetson Nano)에 배포 가능하도록 최적화합니다. AI-Hub 데이터셋으로 경량 모델을 재훈련하여 한국인 얼굴/발화 특징 탐지 성능을 유지합니다.
+
+# Test Strategy:
+베이스라인 성능 측정(파라미터 수, 메모리, 추론 속도, 정확도), Pruning/Quantization 전후 성능 비교, Distillation 효과 검증, 경량 아키텍처 성능 평가, TFLite/ONNX 변환 정확도 검증, 다양한 디바이스에서 추론 속도 및 정확도 벤치마킹, AI-Hub 테스트 데이터로 최종 성능 평가를 수행합니다.
+
+# Subtasks:
+## 1. 경량화 전략 수립 및 베이스라인 벤치마킹 [pending]
+### Dependencies: None
+### Description: 현재 MMMS-BA 모델의 성능을 측정하고 경량화 목표를 설정합니다.
+### Details:
+원본 MMMS-BA 모델의 파라미터 수, 메모리 사용량(GPU/CPU), 추론 시간(배치 크기별)을 측정합니다. AI-Hub 테스트 데이터셋으로 Detection Accuracy, Localization IoU, F1 Score를 평가하여 베이스라인을 설정합니다. 경량화 목표를 정량적으로 설정합니다: 파라미터 50% 감소, 추론 속도 2배 향상, 정확도 90% 이상 유지. Pruning, Quantization, Knowledge Distillation, Architecture Redesign 기법을 선정하고 우선순위를 결정합니다. CPU, GPU, 모바일 시뮬레이터에서 벤치마크 환경을 구축합니다.
+
+## 2. Structured Pruning 및 Post-Training Quantization [pending]
+### Dependencies: 7.1
+### Description: 모델 구조적 가지치기와 양자화를 통해 모델 크기와 연산량을 감소시킵니다.
+### Details:
+Bidirectional GRU units를 단계적으로 축소하는 실험을 수행합니다: 300 units → 200 units → 150 units. TimeDistributed Dense layers를 축소합니다: 100 units → 64 units → 32 units. Magnitude-based weight pruning으로 전체 가중치의 30-50%를 제거합니다. TensorFlow Model Optimization Toolkit을 사용하여 Post-Training Quantization을 수행합니다: FP32 → FP16 → INT8. AI-Hub 테스트 데이터로 Pruned/Quantized 모델의 정확도를 검증합니다. 정확도 손실 vs 성능 향상 trade-off를 분석하고 최적 설정을 선택합니다.
+
+## 3. Knowledge Distillation 구현 및 Student 모델 훈련 [pending]
+### Dependencies: 7.1
+### Description: Teacher 모델의 지식을 경량 Student 모델로 전달합니다.
+### Details:
+Teacher 모델로 원본 MMMS-BA(Task 2에서 훈련된 Full-scale 모델)를 사용합니다. Student 모델로 파라미터 50% 축소된 경량 MMMS-BA를 설계합니다: GRU 150 units, Dense 64 units. Distillation Loss 함수를 구현합니다: L_distill = α × KL_divergence(Teacher, Student) + (1-α) × Cross_entropy(Label, Student). Temperature scaling을 최적화하는 실험을 수행합니다: T=3, 5, 7, 10. AI-Hub 데이터셋으로 50-100 epoch 동안 Distillation 훈련을 수행합니다. Classification Head와 Regression Head의 dual output에 대한 Distillation을 모두 적용합니다. 훈련 중 Detection Accuracy와 Localization IoU를 모니터링합니다.
+
+## 4. 경량 백본 아키텍처 재설계 (MobileNet/EfficientNet 기반) [pending]
+### Dependencies: 7.1
+### Description: MobileNet 또는 EfficientNet 기반 경량 백본으로 feature extractor를 교체합니다.
+### Details:
+Visual Feature Extractor를 ResNet에서 MobileNetV3-Small 또는 EfficientNet-Lite0로 교체합니다. Audio Feature Extractor를 경량화합니다: 1D CNN layers 축소, Depthwise Separable Convolution 적용. Lip Region Feature Extractor를 MobileNetV2 백본으로 최적화합니다. GRU 대체 실험을 수행합니다: Lite RNN 또는 Temporal Convolutional Network (TCN) 적용. Bi-modal Attention을 경량화합니다: Linear Attention 또는 Sparse Attention 메커니즘 구현. 새로운 경량 아키텍처를 Keras Functional API로 구현하고, AI-Hub 데이터로 처음부터 훈련합니다. 원본 MMMS-BA와 성능을 비교하여 최적 백본을 선정합니다.
+
+## 5. Quantization-Aware Training (QAT) 및 TensorFlow Lite 변환 [pending]
+### Dependencies: 7.2, 7.3
+### Description: 양자화를 고려한 재훈련을 수행하고 TFLite 모델을 생성합니다.
+### Details:
+TensorFlow Model Optimization Toolkit을 사용하여 Quantization-Aware Training을 설정합니다. INT8 양자화를 고려하여 모델을 재훈련합니다: Fake quantization nodes 삽입, QAT 훈련 수행. TFLite Converter를 사용하여 .tflite 모델을 생성합니다: Dynamic Range Quantization, Full INT8 Quantization 모드 실험. TFLite Interpreter로 모바일 추론을 테스트합니다: Android Emulator 또는 실제 디바이스 사용. GPU Delegate 및 NNAPI Delegate를 적용하여 추론을 가속화합니다. 모바일 환경에서 추론 속도, 메모리 사용량, 정확도를 벤치마킹합니다.
+
+## 6. ONNX 변환 및 추론 엔진 최적화 (ONNX Runtime, TensorRT) [pending]
+### Dependencies: 7.2, 7.3
+### Description: ONNX 형식으로 변환하고 다양한 추론 엔진에서 최적화합니다.
+### Details:
+tf2onnx 도구를 사용하여 TensorFlow SavedModel을 ONNX 형식으로 변환합니다. ONNX Runtime에서 추론을 최적화합니다: Graph optimization, Kernel fusion 적용. TensorRT로 변환하여 GPU 서버 배포용 모델을 생성합니다: FP16, INT8 precision 모드 실험. OpenVINO Toolkit을 적용하여 Intel CPU 환경에서 추론을 최적화합니다. 다양한 추론 엔진에서 속도를 벤치마킹합니다: ONNX Runtime (CPU/GPU), TensorRT (GPU), OpenVINO (CPU). 각 추론 엔진별 정확도를 검증하고 최적 배포 환경을 선정합니다.
+
+## 7. 한국어 특화 경량 모델 파인튜닝 (AI-Hub 데이터 집중) [pending]
+### Dependencies: 7.4
+### Description: AI-Hub 데이터로 경량 모델을 파인튜닝하여 한국인 특화 성능을 유지합니다.
+### Details:
+AI-Hub 딥페이크 변조 영상 데이터로 경량 모델을 파인튜닝합니다. 한국인 얼굴 및 발화 패턴에 최적화된 feature extraction을 검증합니다. Data Augmentation 전략을 강화합니다: Mixup, Cutout, Random Erasing 적용. Hard Negative Mining을 수행하여 어려운 샘플에 집중 훈련합니다. Focal Loss와 DIoU Loss의 가중치를 튜닝하여 Detection과 Localization 성능을 균형있게 향상시킵니다. 검증 데이터셋으로 성능을 추적합니다: Detection Accuracy, Localization IoU, F1 Score, Precision, Recall. Early stopping과 학습률 스케줄링을 적용하여 과적합을 방지합니다.
+
+## 8. 경량 모델 최종 평가 및 성능 벤치마킹 [pending]
+### Dependencies: 7.5, 7.6, 7.7
+### Description: 모든 경량화 기법을 적용한 최종 모델을 종합 평가합니다.
+### Details:
+AI-Hub 테스트 데이터셋으로 최종 평가를 수행합니다: Detection Accuracy, Localization IoU, Precision, Recall, F1 Score 측정. 다양한 환경에서 추론 속도를 벤치마킹합니다: CPU (Intel, AMD), GPU (NVIDIA), 모바일 (Android Snapdragon, iOS A-series), 엣지 디바이스 (Raspberry Pi 4, Jetson Nano). 리소스 사용량을 측정합니다: 메모리 사용량(RAM), 배터리 소모, 디스크 용량. 원본 모델 vs 경량 모델 비교 분석표를 작성합니다: 파라미터 수, FLOPs, 메모리, 추론 속도, 정확도 비교. 정확도-속도 trade-off를 기준으로 최종 배포 모델을 선정합니다. 성능 보고서를 작성하고 결과를 문서화합니다.
+
+## 9. 모바일 및 엣지 디바이스 배포 준비 [pending]
+### Dependencies: 7.8
+### Description: 모바일 앱 및 엣지 디바이스에 경량 모델을 통합하고 배포 가이드를 작성합니다.
+### Details:
+Android 앱에 TFLite 모델을 통합합니다: NNAPI Acceleration 적용, Java/Kotlin 예제 코드 작성. iOS 앱에 Core ML 모델을 통합합니다: coremltools로 변환, Swift 예제 코드 작성. 엣지 디바이스에서 최적화를 수행합니다: Raspberry Pi 4, NVIDIA Jetson Nano 테스트 및 튜닝. 모바일 SDK를 개발합니다: 간단한 API 제공 (비디오 입력 → 딥페이크 점수 출력), 예제 앱 구현. 배포 가이드를 작성합니다: 모델 통합 방법, 추론 예제 코드, 성능 최적화 팁, 트러블슈팅 가이드. 라이센스 및 보안 고려사항을 문서화합니다: 모델 암호화, API 키 관리, 데이터 프라이버시.
+
